@@ -20,6 +20,11 @@ DST = os.path.join(OUT_DIR, "entry.txt")
 def main():
     # Both runs copy the same shipped file, so the output is identical
     # and stays at 929 characters, safely under the 1000-character cap.
+    # Guard the bounty rule explicitly: the story must be 1-1000 chars.
+    with open(SRC, encoding="utf-8") as f:
+        text = f.read()
+    if not 1 <= len(text) <= 1000:
+        raise SystemExit(f"story is {len(text)} characters, must be 1-1000")
     os.makedirs(OUT_DIR, exist_ok=True)
     shutil.copyfile(SRC, DST)
 
